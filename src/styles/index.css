@@ -1,0 +1,154 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* One monochrome noise tile (design 2.5), the technique of portfolio's GrainOverlay. */
+    --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    /* The same filter at a low frequency reads as paper fibre unevenness. */
+    --mottle: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='600'%3E%3Cfilter id='m'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.012' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23m)'/%3E%3C/svg%3E");
+    --font-serif: "Special Serif", "Newsreader Variable", Georgia, "Times New Roman", serif;
+    --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif;
+  }
+
+  html,
+  body {
+    margin: 0;
+    height: 100%;
+    overscroll-behavior: none;
+    background-color: #121110;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    color: #efe7da;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    -webkit-tap-highlight-color: transparent;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+
+  #root {
+    height: 100%;
+  }
+
+  button,
+  a,
+  [role="button"] {
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* Focus rings (design 3.5). Keyboard only; each control keeps its own shape. */
+  :focus:not(:focus-visible) {
+    outline: none;
+  }
+  :focus-visible {
+    outline: 2px solid #e2654a;
+    outline-offset: 3px;
+  }
+  [data-world="paper"] :focus-visible {
+    outline-color: #b23a24;
+  }
+  [data-phone] :focus-visible {
+    outline: 2px solid rgba(255, 255, 255, 0.8);
+    outline-offset: 2px;
+  }
+  /* Scene roots take focus for keyboard users after a chapter change; a ring round the whole screen helps nobody. */
+  [data-scene-layer]:focus-visible {
+    outline: none;
+  }
+
+  /* The page never scrolls (design 3.2). */
+  #stage {
+    position: fixed;
+    left: 0;
+    top: 0;
+    right: 0;
+    height: 100vh;
+    height: 100dvh;
+    overflow: hidden;
+  }
+}
+
+@layer components {
+  /* Editorial type scale (design 2.3). */
+  .t-display {
+    font-family: var(--font-serif);
+    font-size: clamp(60px, 5.06vw + 39.16px, 112px);
+    line-height: 0.95;
+    letter-spacing: -0.02em;
+    font-weight: 380;
+    font-variation-settings: "opsz" 72;
+    text-wrap: balance;
+  }
+  .t-title {
+    font-family: var(--font-serif);
+    font-size: clamp(32px, 1.167vw + 27.19px, 44px);
+    line-height: 1.1;
+    letter-spacing: -0.01em;
+    font-weight: 400;
+    font-variation-settings: "opsz" 36;
+    text-wrap: balance;
+  }
+  .t-body {
+    font-family: var(--font-serif);
+    font-size: clamp(19px, 0.195vw + 18.2px, 21px);
+    line-height: 1.5;
+    font-weight: 400;
+    font-variation-settings: "opsz" 18;
+    text-wrap: pretty;
+  }
+  .t-label {
+    font-family: var(--font-sans);
+    font-size: clamp(12px, 0.097vw + 11.6px, 13px);
+    line-height: 1.3;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    font-weight: 600;
+  }
+
+  /* Static texture layers (design 2.5). Decorative, never animated, painted once. */
+  .surface-grain {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-image: var(--grain);
+    background-size: 220px 220px;
+  }
+  .paper-mottle {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-image: var(--mottle);
+    background-size: 600px 600px;
+    opacity: 0.05;
+    mix-blend-mode: multiply;
+  }
+  .paper-vignette {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: radial-gradient(ellipse 120% 90% at 50% 40%, transparent 55%, rgba(70, 50, 30, 0.1) 100%);
+  }
+  .night-lamp {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: radial-gradient(ellipse 60% 70% at 50% 46%, #1c1a17 0%, #121110 70%);
+  }
+}
+
+/* Safety net for CSS-only loops (design 5.5), the same rule as portfolio's index.css. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
